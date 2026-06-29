@@ -150,6 +150,17 @@ local function Iconsv11(group)
   end
 end
 
+local function FuryPainv12(group)
+  for i = #group.entries, 1, -1 do
+    local entry = group.entries[i]
+    if entry.kind == "group" then
+      Iconsv11(entry)
+    elseif entry.kind == "bar" and entry.resource.kind == "class" and entry.resource.resource == "pain" then
+      entry.resource.resource = "fury"
+    end
+  end
+end
+
 local steps = {
   AddAlignment,
   addonTable.Core.RemoveDeadGroups,

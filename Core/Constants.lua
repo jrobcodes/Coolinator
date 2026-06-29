@@ -59,7 +59,7 @@ addonTable.Constants.ClassResources = {
   -- Demon Hunter
   ["DEMONHUNTER"] = {"fury", "pain"},
   [577] = {"fury"}, -- Havoc,
-  [581] = {"pain"}, -- Vengeance
+  [581] = {"fury"}, -- Vengeance
   [1480] = {"fury"}, -- Devourer
   [1456] = {},
   -- Druid
