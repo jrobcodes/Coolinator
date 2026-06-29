@@ -81,9 +81,6 @@ local function TriggerUpdate()
   addonTable.CurrentNumberFont = addonTable.Core.GetFont()
 
   RunInXFrames(3, function()
-    if not ValidateCDM() then
-      return
-    end
     addonTable.Core.AutoGenerateLayout()
     addonTable.SpellEquivalence = addonTable.Core.GenerateSpellOverrides()
     ImportExisting()
@@ -93,6 +90,9 @@ local function TriggerUpdate()
       addonTable.State.CDM = addonTable.Core.GetCDMOrder(layout)
       if not addonTable.State.CDM then
         addonTable.Core.ApplyLayoutToCDM(layout)
+        return
+      end
+      if not ValidateCDM() then
         return
       end
       addonTable.CallbackRegistry:TriggerEvent("CDMUpdating", false)
