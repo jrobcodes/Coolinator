@@ -46,6 +46,7 @@ addonTable.Constants.Events = {
 
 addonTable.Constants.RefreshReason = {
   Design = 1,
+  Reload = 2,
 }
 
 addonTable.Constants.ClassResources = {

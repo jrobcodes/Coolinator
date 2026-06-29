@@ -57,6 +57,8 @@ function addonTable.Core.Initialize()
   addonTable.Designer.Initialize()
 
   CreateFrame("Frame", "CoolinatorPrimaryGroupAnchor")
+
+  addonTable.State.UsingMasque = C_AddOns.IsAddOnLoaded("Masque") and addonTable.Config.Get(addonTable.Config.Options.USE_MASQUE)
 end
 
 local function GetCDMActiveLayout()
@@ -113,6 +115,8 @@ end)
 addonTable.CallbackRegistry:RegisterCallback("RefreshStateChange", function(_, refreshState)
   if refreshState[addonTable.Constants.RefreshReason.Design] then
     TriggerUpdate()
+  elseif refreshState[addonTable.Constants.RefreshReason.Reload] then
+    addonTable.Dialogs.ShowConfirm(addonTable.Locales.SETTING_CHANGED_THAT_REQUIRES_A_RELOAD, RELOADUI, CANCEL, ReloadUI)
   end
 end)
 local missingCount = 0

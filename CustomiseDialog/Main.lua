@@ -328,12 +328,21 @@ local function SetupBehaviour(parent)
   showTooltips:SetPoint("TOP", allFrames[#allFrames], "BOTTOM")
   table.insert(allFrames, showTooltips)
 
-  local showGCDSwip = addonTable.CustomiseDialog.Components.GetCheckbox(container, addonTable.Locales.SHOW_GCD_SWIPE, 28, function(value)
+  local showGCDSwipe = addonTable.CustomiseDialog.Components.GetCheckbox(container, addonTable.Locales.SHOW_GCD_SWIPE, 28, function(value)
     addonTable.Config.Set(addonTable.Config.Options.SHOW_GCD_SWIPE, not addonTable.Config.Get(addonTable.Config.Options.SHOW_GCD_SWIPE))
   end)
-  showGCDSwip.option = addonTable.Config.Options.SHOW_GCD_SWIPE
-  showGCDSwip:SetPoint("TOP", allFrames[#allFrames], "BOTTOM")
-  table.insert(allFrames, showGCDSwip)
+  showGCDSwipe.option = addonTable.Config.Options.SHOW_GCD_SWIPE
+  showGCDSwipe:SetPoint("TOP", allFrames[#allFrames], "BOTTOM")
+  table.insert(allFrames, showGCDSwipe)
+
+  if C_AddOns.IsAddOnLoaded("Masque") then
+    local useMasque = addonTable.CustomiseDialog.Components.GetCheckbox(container, addonTable.Locales.USE_MASQUE, 28, function(value)
+      addonTable.Config.Set(addonTable.Config.Options.USE_MASQUE, not addonTable.Config.Get(addonTable.Config.Options.USE_MASQUE))
+    end)
+    useMasque.option = addonTable.Config.Options.USE_MASQUE
+    useMasque:SetPoint("TOP", allFrames[#allFrames], "BOTTOM", 0, -30)
+    table.insert(allFrames, useMasque)
+  end
 
   container:SetScript("OnShow", function()
     for _, f in ipairs(allFrames) do
