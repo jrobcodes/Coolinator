@@ -98,16 +98,18 @@ function addonTable.Display.CastBarMixin:Setup(details)
   self.icon:SetShown(details.icon.show)
 
   local font = addonTable.Config.Get(addonTable.Config.Options.NUMBER_FONT)
+  self.TextsContainer.Duration:SetFontObject(addonTable.CurrentNumberFont)
+  self.TextsContainer.Name:SetFontObject(addonTable.CurrentNumberFont)
   if font.flags.slug then
-    self.TextsContainer.Duration:SetScale(self.details.texts.duration.scale)
+    self.TextsContainer.Duration:SetScale(self.details.texts.duration.scale * self.details.scale)
     self.TextsContainer.Duration:SetTextScale(1)
-    self.TextsContainer.Name:SetScale(self.details.texts.name.scale)
+    self.TextsContainer.Name:SetScale(self.details.texts.name.scale * self.details.scale)
     self.TextsContainer.Name:SetTextScale(1)
   else
     self.TextsContainer.Duration:SetScale(1)
-    self.TextsContainer.Duration:SetTextScale(self.details.texts.duration.scale)
+    self.TextsContainer.Duration:SetTextScale(self.details.texts.duration.scale * self.details.scale)
     self.TextsContainer.Name:SetScale(1)
-    self.TextsContainer.Name:SetTextScale(self.details.texts.name.scale)
+    self.TextsContainer.Name:SetTextScale(self.details.texts.name.scale * self.details.scale)
   end
 
   self:UpdateForCast()

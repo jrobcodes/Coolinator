@@ -59,6 +59,24 @@ local iconTexts = {
     widthLimit = 0.9,
   }
 }
+local barTexts = {
+  name = {
+    anchor = {"LEFT", 8, 0},
+    scale = Round(10/12 * 100) / 100,
+    color = GetColor("cfcfcf"),
+    visible = true,
+    widthLimit = 0.6,
+    display = {"elapsed", "duration"}, -- elapsed/remaining and duration, with duration being optional
+  },
+  duration = {
+    anchor = {"RIGHT", -8, 0},
+    scale = Round(10/12 * 100) / 100,
+    color = GetColor("cfcfcf"),
+    visible = true,
+    showFractions = false,
+    widthLimit = 0.4,
+  }
+}
 
 local Group = {
   kind = "group",
@@ -202,6 +220,7 @@ addonTable.Designer.Defaults = {
       asset = "Cooli: Blizzard Midnight",
       color = {r = 1, g = 1, b = 1},
     },
+    texts = barTexts,
   },
   AbilityBar = {
     kind = "bar",
@@ -225,6 +244,7 @@ addonTable.Designer.Defaults = {
       asset = "Cooli: Blizzard Midnight",
       color = {r = 1, g = 1, b = 1},
     },
+    texts = barTexts,
   },
   AbilityCharges = GetChargeGroup(GetColor("00ff77"), GetColor("deffb3", 0.3)),
   ClassResource = {
@@ -321,23 +341,7 @@ addonTable.Designer.Defaults = {
       asset = "Cooli: Blizzard Midnight",
       color = {r = 1, g = 1, b = 1},
     },
-    texts = {
-      duration = {
-        anchor = {"RIGHT", -10, 0},
-        scale = Round(14/12 * 100) / 100,
-        color = GetColor("b3b3b3"),
-        visible = true,
-        widthLimit = 0.8,
-        display = {"elapsed", "duration"}, -- elapsed/remaining and duration, with duration being optional
-      },
-      name = {
-        anchor = {"LEFT", 10, 0},
-        scale = 1,
-        color = GetColor("ffffff"),
-        visible = true,
-        widthLimit = 0.8,
-      },
-    },
+    texts = barTexts,
     colors = {
       casting = GetColor("fcf400"),
       channeling = GetColor("3EC637"),
