@@ -267,24 +267,22 @@ end
 local function SetupDesigner(parent)
   local container = CreateFrame("Frame", nil, parent)
 
-  local shown = false
-  local callback = function()
-    addonTable.CallbackRegistry:TriggerEvent("Designer.Open")
-    addonTable.Dialogs.ShowAcknowledge(addonTable.Locales.EDIT_THE_ICONS_AND_BARS_ONSCREEN)
-    container:GetParent():Hide()
-    shown = true
-  end
+  local isOpen = false
+  addonTable.CallbackRegistry:RegisterCallback("Designer.Open", function()
+    isOpen = true
+  end)
+  addonTable.CallbackRegistry:RegisterCallback("Designer.Close", function()
+    isOpen = false
+  end)
   local enableDesigner = addonTable.CustomiseDialog.Components.GetCheckbox(container, addonTable.Locales.ENABLE, 28, function(value)
-    if not shown then
-      if addonTable.Designer.GenerateEditable(callback) then
-        callback()
-      end
-    elseif shown then
-      shown = false
-      addonTable.CallbackRegistry:TriggerEvent("Designer.Close")
-    end
+    addonTable.Designer.Toggle()
+    container:GetParent():Hide()
   end)
   enableDesigner:SetPoint("TOP")
+
+  container:SetScript("OnShow", function()
+    enableDesigner:SetValue(isOpen)
+  end)
 
   return container
 end

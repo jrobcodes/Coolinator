@@ -74,5 +74,6 @@ Designer/Layout.lua
 Designer/WidgetConfiguration.lua
 Designer/Options.lua
 Designer/Main.lua
+Designer/Initialize.lua
 
 API/Main.lua
