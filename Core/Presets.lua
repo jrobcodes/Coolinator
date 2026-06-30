@@ -171,8 +171,10 @@ function addonTable.Core.GetPresetsGrouped(presets)
     table.insert(group.entries, details)
   end
 
-  for key, p in pairs(presets["icon"] or {}) do
-    table.insert(group.entries, details)
+  for _, p in pairs(presets["icon"] or {}) do
+    for k, details in pairs(p) do
+      table.insert(group.entries, details)
+    end
   end
 
   for key, p in pairs(presets["bar"] or {}) do
