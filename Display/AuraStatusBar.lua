@@ -17,11 +17,6 @@ function addonTable.Display.AuraStatusBarMixin:Setup(sourceWidget, details)
     statusBar.BarBG:SetParent(addonTable.hiddenFrame)
     statusBar.Pip:SetParent(addonTable.hiddenFrame)
     sourceWidget.Icon:SetParent(addonTable.hiddenFrame)
-    statusBar.Name:SetParent(addonTable.hiddenFrame)
-
-    statusBar.Duration:SetSmoothScaling(true)
-    local file, height, flags = statusBar.Duration:GetFont()
-    statusBar.Duration:SetFont(file, height, "OUTLINE SLUG")
 
     local background = statusBar:CreateTexture(nil, "BACKGROUND")
     background:SetAllPoints()
@@ -64,6 +59,7 @@ function addonTable.Display.AuraStatusBarMixin:Setup(sourceWidget, details)
       borderMask = borderMask,
       duration = statusBar.Duration,
       source = sourceWidget,
+      name = statusBar.Name,
     }
   end
 
@@ -76,15 +72,23 @@ function addonTable.Display.AuraStatusBarMixin:Setup(sourceWidget, details)
 
   widgets.borderWrapper:SetFrameLevel(widgets.statusBar:GetFrameLevel() + 2)
 
-  widgets.duration:SetScale(self.lowerScale)
   widgets.duration:SetFontObject(addonTable.CurrentNumberFont)
+  widgets.name:SetFontObject(addonTable.CurrentNumberFont)
   local font = addonTable.Config.Get(addonTable.Config.Options.NUMBER_FONT)
   if font.flags.slug then
-    widgets.duration:SetScale(14/12)
+    widgets.duration:SetScale(10/12 * self.lowerScale)
     widgets.duration:SetTextScale(1)
+    widgets.duration:SetSmoothScaling(true)
+    widgets.name:SetScale(10/12 * self.lowerScale)
+    widgets.name:SetTextScale(1)
+    widgets.name:SetSmoothScaling(true)
   else
     widgets.duration:SetScale(1)
-    widgets.duration:SetTextScale(14/12)
+    widgets.duration:SetTextScale(10/12 * self.lowerScale)
+    widgets.duration:SetSmoothScaling(false)
+    widgets.name:SetScale(1)
+    widgets.name:SetTextScale(10/12 * self.lowerScale)
+    widgets.name:SetSmoothScaling(false)
   end
 
   widgets.icon:SetShown(details.icon.show)
@@ -129,10 +133,12 @@ function addonTable.Display.AuraStatusBarMixin:ApplySize(width, height)
     self.widgets.icon:SetPoint(self.details.icon.position == "left" and "LEFT" or "RIGHT")
     self.widgets.statusBar:SetPoint(self.details.icon.position == "left" and "RIGHT" or "LEFT")
     self.widgets.duration:SetPoint("RIGHT", self.widgets.statusBar, -8, 0)
+    self.widgets.name:SetPoint("LEFT", self.widgets.statusBar, 8/self.widgets.name:GetScale(), 0)
   else
     self.widgets.icon:SetPoint(self.details.icon.position == "left" and "BOTTOM" or "TOP")
     self.widgets.statusBar:SetPoint(self.details.icon.position == "left" and "TOP" or "BOTTOM")
     self.widgets.duration:SetPoint("BOTTOM", self.widgets.statusBar, 0, 8)
+    self.widgets.name:SetPoint("TOP", self.widgets.statusBar, 0, -8/self.widgets.name:GetScale())
   end
 
   self.widgets.source:SetAllPoints(self)

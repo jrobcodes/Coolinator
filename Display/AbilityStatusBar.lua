@@ -67,7 +67,6 @@ function addonTable.Display.AbilityStatusBarMixin:OnEvent()
 end
 
 function addonTable.Display.AbilityStatusBarMixin:Setup(details)
-  self:SetScript("OnUpdate", self.OnUpdate)
   self.details = details
 
   self.rawWidth, self.rawHeight, self.borderWidth, self.borderHeight, self.lowerScale = addonTable.Display.ApplyStatusBar(details, self.statusBar, self.border, self.borderMask, self.background)
@@ -82,9 +81,11 @@ function addonTable.Display.AbilityStatusBarMixin:Setup(details)
   if font.flags.slug then
     self.TextsContainer.Duration:SetScale(14/12)
     self.TextsContainer.Duration:SetTextScale(1)
+    self.TextsContainer.Duration:SetSmoothScaling(true)
   else
     self.TextsContainer.Duration:SetScale(1)
     self.TextsContainer.Duration:SetTextScale(14/12)
+    self.TextsContainer.Duration:SetSmoothScaling(false)
   end
 
   self.icon:SetShown(details.icon.show)
@@ -114,11 +115,11 @@ function addonTable.Display.AbilityStatusBarMixin:ApplySize(width, height)
   if self.details.layout == "horizontal" then
     self.icon:SetPoint(self.details.icon.position == "left" and "LEFT" or "RIGHT")
     self.statusBar:SetPoint(self.details.icon.position == "left" and "RIGHT" or "LEFT")
-    self.TextsContainer.Duration:SetPoint("RIGHT", self.statusBar, -8, 0)
+    self.TextsContainer.Duration:SetPoint("RIGHT", self.statusBar, -8/self.TextsContainer.Duration:GetScale(), 0)
   else
     self.icon:SetPoint(self.details.icon.position == "left" and "BOTTOM" or "TOP")
     self.statusBar:SetPoint(self.details.icon.position == "left" and "TOP" or "BOTTOM")
-    self.TextsContainer.Duration:SetPoint("BOTTOM", self.statusBar, 0, 8)
+    self.TextsContainer.Duration:SetPoint("BOTTOM", self.statusBar, 0, 8/self.TextsContainer.Duration:GetScale())
   end
 end
 

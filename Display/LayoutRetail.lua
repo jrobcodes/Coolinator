@@ -224,6 +224,7 @@ function addonTable.Display.LayoutManagerRetailMixin:CDMSyncBars()
 end
 
 function addonTable.Display.LayoutManagerRetailMixin:Delayout()
+  addonTable.Display.LayoutManagerSharedMixin.Delayout(self)
   local oldPending = self.pending
   self.pending = true
 
@@ -316,7 +317,5 @@ function addonTable.Display.LayoutManagerRetailMixin:GetBar(details)
     monitor:Show()
     monitor:Setup(aura, details)
     return monitor
-  else
-    return addonTable.Display.LayoutManagerSharedMixin.GetBar(self, details)
   end
 end

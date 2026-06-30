@@ -51,6 +51,7 @@ Display/Cooldown.lua
 Display/AuraStatusBar.lua
 Display/AbilityStatusBar.lua
 Display/ClassResourceStatusBar.lua
+Display/CastBar.lua
 Display/AuraFromItem.lua
 Display/AuraIcon.lua
 Display/AuraDebuffBorder.lua

@@ -18,6 +18,7 @@ function addonTable.Display.LayoutManagerSharedMixin:OnLoad()
     abilityBar = addonTable.Display.GeneratePool(addonTable.Display.AbilityStatusBarMixin),
     abilityChargesPip = addonTable.Display.GeneratePool(addonTable.Display.AbilityChargesPipMixin),
     auraStatusBar = addonTable.Display.GeneratePool(addonTable.Display.AuraStatusBarMixin),
+    castBar = addonTable.Display.GeneratePool(addonTable.Display.CastBarMixin),
   }
 end
 
@@ -135,6 +136,13 @@ function addonTable.Display.LayoutManagerSharedMixin:GetBar(details)
     end
     local bar = self.pools["class-" .. details.resource.resource]:Acquire()
     bar:Show()
+    bar:Setup(details)
+    return bar
+
+  elseif details.resource.kind == "cast" then
+    local bar = self.pools.cast:Acquire()
+    bar:Show()
+    bar:Enable()
     bar:Setup(details)
     return bar
   end
