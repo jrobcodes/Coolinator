@@ -165,8 +165,9 @@ local function GenerateBarForResource(primaryResource, label)
 
     if self.details.thresholdColors then
       self.curve = C_CurveUtil.CreateColorCurve()
-      for _, entry in ipairs(self.details.thresholdColors) do
-        self.curve:AddPoint(entry.limit, CreateColor(entry.color.r, entry.color.g, entry.color.b))
+      self.curve:SetType(Enum.LuaCurveType.Step)
+      for index, entry in ipairs(self.details.thresholdColors) do
+        self.curve:AddPoint(self.details.thresholdColors[index - 1] and self.details.thresholdColors[index - 1].limit or 0, CreateColor(entry.color.r, entry.color.g, entry.color.b))
       end
     end
 
