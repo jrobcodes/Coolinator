@@ -25,6 +25,7 @@ function addonTable.Display.LayoutManagerMixin:OnLoad()
   self.auraFromItemPool = addonTable.Display.GeneratePool(addonTable.Display.AuraFromItemMixin)
   self.abilityBarPool = addonTable.Display.GeneratePool(addonTable.Display.AbilityStatusBarMixin)
   self.abilityChargesPipPool = addonTable.Display.GeneratePool(addonTable.Display.AbilityChargesPipMixin)
+  self.castBarPool = addonTable.Display.GeneratePool(addonTable.Display.CastBarMixin)
   self.auraStatusBarPool = addonTable.Display.GeneratePool(addonTable.Display.AuraStatusBarMixin)
   self.classPools = {}
   for key, mixin in pairs(addonTable.Display.ClassResourceStatusBar) do
@@ -236,6 +237,7 @@ function addonTable.Display.LayoutManagerMixin:Delayout()
   self.auraFromItemPool:ReleaseAll()
   self.auraStatusBarPool:ReleaseAll()
   self.abilityBarPool:ReleaseAll()
+  self.castBarPool:ReleaseAll()
   for _, pool in pairs(self.classPools) do
     pool:ReleaseAll()
   end
@@ -424,6 +426,12 @@ function addonTable.Display.LayoutManagerMixin:GetBar(details)
     end
     local bar = self.classPools[details.resource.resource]:Acquire()
     bar:Show()
+    bar:Setup(details)
+    return bar
+  elseif details.resource.kind == "cast" then
+    local bar = self.castBarPool:Acquire()
+    bar:Show()
+    bar:Enable()
     bar:Setup(details)
     return bar
   end

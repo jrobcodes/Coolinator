@@ -133,7 +133,7 @@ end
 
 function addonTable.Designer.LayoutManagerMixin:GetBar(details)
   local bar
-  if details.resource.kind == "aura" or details.resource.kind == "ability" then
+  if details.resource.kind == "aura" or details.resource.kind == "ability" or details.resource.kind == "cast" then
     bar = self.barIconPool:Acquire()
   else
     bar = self.barPool:Acquire()
@@ -762,6 +762,12 @@ function addonTable.Designer.LayoutManagerMixin:AddEntryToInsert(rootDescription
       end
       inserter(new)
     end)
+  end)
+  rootDescription:CreateButton(addonTable.Locales.CAST_BAR, function()
+    local new = CopyTable(addonTable.Designer.Defaults.CastBar)
+    addonTable.Core.SavePreset(new.preset, new, false)
+    addonTable.Core.ApplyPresetToDetails(new)
+    inserter(new)
   end)
   local resources = addonTable.Designer.GetAvailableClassResources()
   for _, r in ipairs(resources) do
