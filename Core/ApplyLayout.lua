@@ -519,7 +519,6 @@ function addonTable.Core.GenerateCoolinatorLayoutFromExisting(layoutName)
     local info = C_CooldownViewer.GetCooldownViewerCooldownInfo(id)
     if info then
       local spellID = addonTable.Core.GetSpellFromCDMInfo(info)
-      print(C_Spell.GetSpellName(spellID))
       table.insert(barGroups.entries, {
         kind = "bar",
         resource = {kind = "aura", spellID = spellID},
