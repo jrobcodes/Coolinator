@@ -199,7 +199,7 @@ function addonTable.Core.MigrateSettings()
   end
 
   local presets = addonTable.Config.Get(addonTable.Config.Options.PRESETS)
-  if not presets.migrated then
+  if presets.migrated ~= 1 then
     addonTable.Config.Set(addonTable.Config.Options.PRESETS, {})
     for specID, specDetails in pairs(addonTable.Config.Get(addonTable.Config.Options.DESIGNS)) do
       for label, design in pairs(specDetails) do
@@ -207,7 +207,7 @@ function addonTable.Core.MigrateSettings()
       end
     end
     presets = addonTable.Config.Get(addonTable.Config.Options.PRESETS)
-    presets.migrated = true
+    presets.migrated = 1
   end
   local presetsGrouped = addonTable.Core.GetPresetsGrouped(presets)
   addonTable.Core.UpgradeDesign(presetsGrouped)

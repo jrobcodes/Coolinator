@@ -15,7 +15,7 @@ local settings = {
 
   USE_MASQUE = {key = "use_masque", default = false, refresh = {addonTable.Constants.RefreshReason.Reload}},
   
-  PRESETS = {key = "presets", default = {migrated = true, version = 12}, refresh = {addonTable.Constants.RefreshReason.Design}},
+  PRESETS = {key = "presets", default = {migrated = 1, version = 12}, refresh = {addonTable.Constants.RefreshReason.Design}},
 
   SAVED_ANCHORS = {key = "saved_anchors", default = {}},
 
