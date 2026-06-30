@@ -150,7 +150,10 @@ function addonTable.Display.CastBarMixin:UpdateForCast()
     color = self.details.colors.casting
   end
 
-  self.statusBar:SetTimerDuration(duration)
+  self.statusBar:SetTimerDuration(
+    duration, nil,
+    isChanneled and not isEmpowered and Enum.StatusBarTimerDirection.RemainingTime or Enum.StatusBarTimerDirection.ElapsedTime
+  )
   self.TextsContainer.Duration:Show()
   self.DurationBinding:SetDuration(duration)
   self.DurationBinding:Enable()
