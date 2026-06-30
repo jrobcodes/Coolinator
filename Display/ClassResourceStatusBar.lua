@@ -442,6 +442,7 @@ GeneratePipResource(Enum.PowerType.SoulShards, "soul-shards", 10)
 GeneratePipResource(Enum.PowerType.HolyPower, "holy-power")
 GeneratePipResource(Enum.PowerType.ComboPoints, "combo-points")
 GeneratePipResource(Enum.PowerType.Chi, "chi")
+GeneratePipResource(Enum.PowerType.ArcaneCharges, "arcane-charges")
 GenerateEssenceResource("essence")
 GenerateRunesResource("runes")
 
