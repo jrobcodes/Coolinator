@@ -120,7 +120,7 @@ function addonTable.Core.GetAllSpellBookAbilities(seen)
       local offset, numSlots = skillLineInfo.itemIndexOffset, skillLineInfo.numSpellBookItems
       for j = offset+1, offset+numSlots do
         local info = C_SpellBook.GetSpellBookItemInfo(j, Enum.SpellBookSpellBank.Player)
-        if info.subName == racialText and not seen[info.spellID] then
+        if info.subName == racialText and not seen[info.spellID] and info.spellID then
           table.insert(result, info.spellID)
           seen[info.spellID] = true
         end
