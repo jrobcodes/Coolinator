@@ -66,10 +66,13 @@ function addonTable.Designer.LayoutManagerMixin:OnLoad()
   addonTable.Display.BaseLayoutManagerMixin.OnLoad(self)
   self:SetScript("OnEvent", self.OnEvent)
 
-  self.groupPool = addonTable.Display.GeneratePool(addonTable.Designer.GroupMixin, "")
-  self.iconPool = addonTable.Display.GeneratePool(addonTable.Designer.IconMixin, "")
-  self.barPool = addonTable.Display.GeneratePool(addonTable.Designer.BarMixin, "")
-  self.barIconPool = addonTable.Display.GeneratePool(addonTable.Designer.BarWithIconMixin, "")
+  self.pools = {
+    group = addonTable.Display.GeneratePool(addonTable.Designer.GroupMixin, ""),
+    icon = addonTable.Display.GeneratePool(addonTable.Designer.IconMixin, ""),
+    bar = addonTable.Display.GeneratePool(addonTable.Designer.BarMixin, ""),
+    barIcon = addonTable.Display.GeneratePool(addonTable.Designer.BarWithIconMixin, ""),
+  }
+
   self.selectorPool = CreateFramePool("Frame", UIParent, nil, nil, false, GetSelectorMarker)
   self.hoverMarker = GetSelectorMarker(CreateFrame("Frame", nil, UIParent), true)
   self.hoverMarker:SetFrameLevel(9999)
@@ -134,9 +137,9 @@ end
 function addonTable.Designer.LayoutManagerMixin:GetBar(details)
   local bar
   if details.resource.kind == "aura" or details.resource.kind == "ability" then
-    bar = self.barIconPool:Acquire()
+    bar = self.pools.barIcon:Acquire()
   else
-    bar = self.barPool:Acquire()
+    bar = self.pools.bar:Acquire()
   end
   bar:Show()
   bar:Setup(details)
@@ -144,7 +147,7 @@ function addonTable.Designer.LayoutManagerMixin:GetBar(details)
 end
 
 function addonTable.Designer.LayoutManagerMixin:GetIcon(details)
-  local icon = self.iconPool:Acquire()
+  local icon = self.pools.icon:Acquire()
   icon:Show()
   icon:Setup(details)
   return icon
