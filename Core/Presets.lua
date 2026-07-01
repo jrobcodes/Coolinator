@@ -18,20 +18,20 @@ end
 
 function addonTable.Core.ApplyPresetToDetails(details)
   local hasAnchor = details.anchor
-  RecursiveApply(addonTable.Core.GetPreset(details), details)
+  local new = CopyTable(addonTable.Core.GetPreset(details))
+  new.resource = nil
+  new.index = nil
+  new.entries = nil
   if not hasAnchor and details.kind == "group" then
-    details.anchor = nil
+    new.anchor = nil
   end
+  RecursiveApply(new, details)
 end
 
 function addonTable.Core.ApplyPresets(design)
   for _, entry in ipairs(design.entries) do
-    local preset = addonTable.Core.GetPreset(entry)
-    if preset then
-      Mixin(entry, CopyTable(preset))
-      if design.layout ~= "standalone" and entry.kind == "group" then
-        entry.anchor = nil
-      end
+    if entry.preset then
+      addonTable.Core.ApplyPresetToDetails(entry)
     end
     if entry.kind == "group" then
       addonTable.Core.ApplyPresets(entry)
@@ -42,11 +42,9 @@ end
 function addonTable.Core.SavePreset(label, details, overwrite)
   local presets = addonTable.Config.Get(addonTable.Config.Options.PRESETS)
   local new = CopyTable(details)
-  new.resource = nil
-  new.index = nil
   if details.kind == "group" then
     presets[details.kind] = presets[details.kind] or {}
-    new.entries = nil
+    new.entries = {}
     if overwrite or not presets["group"][label] then
       presets["group"][label] = new
     end
@@ -65,7 +63,6 @@ function addonTable.Core.SavePreset(label, details, overwrite)
         presets[details.kind][details.resource.kind][details.resource.resource][label] = new
       end
     else
-      new.resource = nil
       if overwrite or not presets[details.kind][details.resource.kind][label] then
         presets[details.kind][details.resource.kind][label] = new
       end
@@ -164,7 +161,7 @@ end
 
 function addonTable.Core.GetPresetsGrouped(presets)
   local group = CopyTable(addonTable.Designer.Defaults.Group)
-  group.version = presets.version or 11
+  group.version = presets.version or 13
   group.layout = "standalone"
 
   for _, details in pairs(presets["group"] or {}) do

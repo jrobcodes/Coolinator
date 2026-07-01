@@ -155,10 +155,9 @@ end
 
 function addonTable.Designer.LayoutManagerMixin:Delayout()
   self.pending = true
-  self.iconPool:ReleaseAll()
-  self.barPool:ReleaseAll()
-  self.barIconPool:ReleaseAll()
-  self.groupPool:ReleaseAll()
+  for _, p in pairs(self.pools) do
+    p:ReleaseAll()
+  end
 
   self.insertHorizontal:Hide()
   self.insertVertical:Hide()

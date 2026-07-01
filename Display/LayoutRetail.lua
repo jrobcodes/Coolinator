@@ -11,7 +11,7 @@ function addonTable.Display.LayoutManagerRetailMixin:OnLoad()
 
   self.disabled = {}
 
-  self.pools.abilityWrappersPool = CreateFramePool("Frame", UIParent, nil, function(_, frame)
+  self.pools.abilityWrappers = CreateFramePool("Frame", UIParent, nil, function(_, frame)
     frame:SetScript("OnShow", nil)
     frame:SetScript("OnHide", nil)
     frame:SetScript("OnSizeChanged", nil)
@@ -234,10 +234,13 @@ function addonTable.Display.LayoutManagerRetailMixin:Delayout()
 end
 
 function addonTable.Display.LayoutManagerRetailMixin:Layout()
-  if next(self.disabled) then
-    return
-  end
   self.autoSize = addonTable.Config.Get(addonTable.Config.Options.COMPRESS_LAYOUT)
+  for _, icon in pairs(self.auraIcons) do
+    icon:SetParent(addonTable.hiddenFrame)
+  end
+  for _, icon in pairs(self.abilityIcons) do
+    icon:SetParent(addonTable.hiddenFrame)
+  end
   addonTable.Display.LayoutManagerSharedMixin.Layout(self)
 end
 
@@ -317,5 +320,7 @@ function addonTable.Display.LayoutManagerRetailMixin:GetBar(details)
     monitor:Show()
     monitor:Setup(aura, details)
     return monitor
+  else
+    return addonTable.Display.LayoutManagerSharedMixin.GetBar(self, details)
   end
 end

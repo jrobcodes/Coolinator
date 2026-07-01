@@ -84,6 +84,17 @@ function addonTable.Core.GetAllClassAbilities()
     RecordSeen(info)
   end
 
+  table.insert(result, addonTable.Constants.GCD) -- Global Cooldown
+
+  tAppendAll(result, addonTable.Core.GetAllSpellBookAbilities(seen))
+
+  return result
+end
+
+function addonTable.Core.GetAllSpellBookAbilities(seen)
+  local result = {}
+  seen = seen or {}
+
   -- Pull in remaing spells from spellbook, just in case Blizzard missed one
   local specID = addonTable.Utilities.GetSpecID()
   local className = UnitClass("player")
@@ -116,8 +127,6 @@ function addonTable.Core.GetAllClassAbilities()
       end
     end
   end
-
-  table.insert(result, addonTable.Constants.GCD) -- Global Cooldown
 
   return result
 end

@@ -48,18 +48,20 @@ Display/Templates.xml
 Display/StyleIcons.lua
 Display/Utilities.lua
 Display/Cooldown.lua
-Display/AuraStatusBar.lua
+Display/AuraStatusBarRetail.lua [AllowLoadGameType mainline]
 Display/AbilityStatusBar.lua
 Display/ClassResourceStatusBar.lua
 Display/CastBar.lua
-Display/AuraFromItem.lua
-Display/AuraIcon.lua
+Display/AuraFromItem.lua [AllowLoadGameType mainline]
+Display/AuraIconRetail.lua [AllowLoadGameType mainline]
+Display/AuraIconClassic.lua [AllowLoadGameType classic]
 Display/AuraDebuffBorder.lua
 Display/Group.lua
 Display/AbilityChargesStatusBar.lua
 Display/BaseLayout.lua
 Display/LayoutShared.lua
-Display/LayoutRetail.lua
+Display/LayoutRetail.lua [AllowLoadGameType mainline]
+#Display/LayoutClassic.lua [AllowLoadGameType classic]
 
 Assets.lua
 

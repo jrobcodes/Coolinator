@@ -795,6 +795,7 @@ addonTable.Designer.WidgetConfiguration = {
               getter = function(details)
                 return details.colors.empoweredStage1
               end,
+              hide = true
             },
             {
               label = addonTable.Locales.EMPOWERED_STAGE_2,
@@ -805,6 +806,7 @@ addonTable.Designer.WidgetConfiguration = {
               getter = function(details)
                 return details.colors.empoweredStage2
               end,
+              hide = true
             },
             {
               label = addonTable.Locales.EMPOWERED_STAGE_3,
@@ -825,6 +827,7 @@ addonTable.Designer.WidgetConfiguration = {
               getter = function(details)
                 return details.colors.empoweredStageHold
               end,
+              hide = true
             },
           },
         },
