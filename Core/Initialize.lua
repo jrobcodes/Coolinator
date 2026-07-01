@@ -171,7 +171,7 @@ frame:SetScript("OnEvent", function(_, eventName, data1, data2)
     addonTable.CallbackRegistry:TriggerEvent("Update.KeyBindings")
   elseif eventName == "SPELLS_CHANGED" and addonTable.State.CDM then
     local layout = addonTable.Core.GetCurrentDesign()
-    addonTable.State.CDM = addonTable.Core.GetCDMOrder(layout)
+    Mixin(addonTable.State.CDM, addonTable.Core.GetCDMOrderAurasOnly(layout))
     addonTable.CallbackRegistry:TriggerEvent("Update.SpellsDisplay")
   end
 end)
