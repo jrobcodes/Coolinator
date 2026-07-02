@@ -140,7 +140,7 @@ function addonTable.Display.LayoutManagerSharedMixin:GetBar(details)
     return bar
 
   elseif details.resource.kind == "cast" then
-    local bar = self.pools.cast:Acquire()
+    local bar = self.pools.castBar:Acquire()
     bar:Show()
     bar:Enable()
     bar:Setup(details)
