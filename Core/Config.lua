@@ -21,6 +21,8 @@ local settings = {
 
   NUMBER_FONT = {key = "number_font", default = {asset = addonTable.Constants.DefaultFont, flags = {outline = true, shadow = true, slug = true}, size = 1.0}, refresh = {addonTable.Constants.RefreshReason.Design}},
 
+  BORDER_TEXTURE_DEFAULT = {key = "border_texture_default", default = "Cooli: 1px", refresh = {addonTable.Constants.RefreshReason.Design}},
+
   CURRENT_SKIN = {key = "current_skin", default = "blizzard"},
 }
 

@@ -45,6 +45,10 @@ local function GetLabelsValuesBorders()
 
   local height = textureHeight
 
+  -- First entry: opt in to whatever the global Borders tab specifies.
+  table.insert(labels, LIGHTBLUE_FONT_COLOR:WrapTextInColorCode(addonTable.Locales.USE_GLOBAL_DEFAULT))
+  table.insert(values, addonTable.Core.GLOBAL_BORDER_TEXTURE_SENTINEL)
+
   local allKeys = GetKeysArray(addonTable.Assets.BarBordersSliced)
   table.sort(allKeys)
   for _, key in ipairs(allKeys) do

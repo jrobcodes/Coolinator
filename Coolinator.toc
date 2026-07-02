@@ -33,6 +33,7 @@ Core/Utilities.lua
 Core/Dialogs.lua
 Core/SlashCmd.lua
 Core/Fonts.lua
+Core/BorderTextures.lua
 Core/Migration.lua
 Core/Presets.lua
 Core/Initialize.lua

@@ -447,11 +447,80 @@ local function SetupFont(parent)
   return container
 end
 
+local function SetupBorders(parent)
+  local container = CreateFrame("Frame", nil, parent)
+
+  local LSM = LibStub("LibSharedMedia-3.0")
+  local textureHeight = 20
+
+  local allFrames = {}
+
+  local function BuildBorderMenu(rootDescription, option)
+    local sortedAssetKeys = CopyTable(LSM:List("ninesliceborder"))
+    table.sort(sortedAssetKeys)
+    for _, key in ipairs(sortedAssetKeys) do
+      local borderDetails = LSM:Fetch("ninesliceborder", key)
+      local displayLabel = key:gsub("Cooli: ", "")
+      if borderDetails then
+        local sliceDetails = LSM:Fetch("nineslice", borderDetails.nineslice)
+        if sliceDetails and sliceDetails.file then
+          displayLabel = "|T" .. sliceDetails.file .. ":" .. (textureHeight - 1) .. ":" .. (textureHeight - 1) .. "|t " .. displayLabel
+        end
+      end
+      rootDescription:CreateRadio(displayLabel,
+        function()
+          return addonTable.Config.Get(option) == key
+        end,
+        function()
+          local current = addonTable.Config.Get(option)
+          if current ~= key then
+            addonTable.Config.Set(option, key)
+          end
+        end
+      )
+    end
+    rootDescription:SetScrollMode(30 * 20)
+  end
+
+  local header = addonTable.CustomiseDialog.Components.GetHeader(container, addonTable.Locales.BORDERS_TAB_HELP)
+  header:SetPoint("TOP", 0, -5)
+  table.insert(allFrames, header)
+
+  local borderDropdown = addonTable.CustomiseDialog.Components.GetBasicDropdown(container, addonTable.Locales.BORDER_DEFAULT)
+  borderDropdown:SetPoint("TOP", allFrames[#allFrames], "BOTTOM", 0, -5)
+  borderDropdown.DropDown:SetupMenu(function(_, rootDescription)
+    BuildBorderMenu(rootDescription, addonTable.Config.Options.BORDER_TEXTURE_DEFAULT)
+  end)
+  table.insert(allFrames, borderDropdown)
+
+  local applyButton = CreateFrame("Button", nil, container, "UIPanelDynamicResizeButtonTemplate")
+  applyButton:SetText(addonTable.Locales.APPLY_TO_ALL_EXISTING_BARS)
+  DynamicResizeButton_Resize(applyButton)
+  applyButton:SetPoint("TOP", allFrames[#allFrames], "BOTTOM", 0, -20)
+  applyButton:SetScript("OnClick", function()
+    addonTable.Dialogs.ShowConfirm(addonTable.Locales.CONFIRM_APPLY_GLOBAL_BORDER_TEXTURES, YES, NO, function()
+      addonTable.Core.ApplyGlobalBorderTexturesEverywhere()
+    end)
+  end)
+  table.insert(allFrames, applyButton)
+
+  container:SetScript("OnShow", function()
+    for _, f in ipairs(allFrames) do
+      if f.DropDown and f.SetValue then
+        f:SetValue()
+      end
+    end
+  end)
+
+  return container
+end
+
 local TabSetups = {
   {callback = SetupGeneral, name = addonTable.Locales.GENERAL},
   {callback = SetupDesigner, name = addonTable.Locales.DESIGNER},
   {callback = SetupBehaviour, name = addonTable.Locales.BEHAVIOUR},
   {callback = SetupFont, name = addonTable.Locales.FONT},
+  {callback = SetupBorders, name = addonTable.Locales.BORDERS},
 }
 
 function addonTable.CustomiseDialog.Toggle()

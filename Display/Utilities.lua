@@ -4,7 +4,7 @@ local addonTable = select(2, ...)
 local LSM = LibStub("LibSharedMedia-3.0")
 
 function addonTable.Display.ApplyStatusBar(details, statusBar, border, borderMask, background)
-  local borderDetails = LSM:Fetch("ninesliceborder", details.border.asset, true) or LSM:Fetch("ninesliceborder", "Cooli: 1px")
+  local borderDetails = addonTable.Core.GetBorderAsset(details)
   assert(borderDetails)
   local borderSliceDetails = LSM:Fetch("nineslice", borderDetails.nineslice)
   assert(borderSliceDetails)
