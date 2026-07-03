@@ -4,12 +4,12 @@ local addonTable = select(2, ...)
 local LSM = LibStub("LibSharedMedia-3.0")
 
 function addonTable.Display.ApplyStatusBar(details, statusBar, border, borderMask, background)
-  local borderDetails = LSM:Fetch("ninesliceborder", details.border.asset, true) or LSM:Fetch("ninesliceborder", "Cooli: 1px")
+  local borderDetails = addonTable.Core.GetBorderAsset(details)
   assert(borderDetails)
   local borderSliceDetails = LSM:Fetch("nineslice", borderDetails.nineslice)
   assert(borderSliceDetails)
-  local foregroundAsset = LSM:Fetch("statusbar", details.foreground.asset, true) or LSM:Fetch("statusbar", "Cooli: Solid White")
-  local backgroundAsset = LSM:Fetch("statusbar", details.background.asset, true) or LSM:Fetch("statusbar", "Cooli: Solid White")
+  local foregroundAsset = addonTable.Core.GetForegroundAsset(details)
+  local backgroundAsset = addonTable.Core.GetBackgroundAsset(details)
 
   local rawWidth, rawHeight = details.width * addonTable.Assets.BarBordersSize.width, details.height * addonTable.Assets.BarBordersSize.height
   if details.layout == "vertical" then

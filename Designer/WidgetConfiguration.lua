@@ -12,6 +12,10 @@ local function GetLabelsValuesBackgrounds()
   local height = textureHeight
   local width = addonTable.Assets.BarBordersSize.width * height / addonTable.Assets.BarBordersSize.height
 
+  -- First entry: opt in to whatever the global Bar Appearance tab specifies.
+  table.insert(labels, LIGHTBLUE_FONT_COLOR:WrapTextInColorCode(addonTable.Locales.USE_GLOBAL_DEFAULT))
+  table.insert(values, addonTable.Core.GLOBAL_BAR_TEXTURE_SENTINEL)
+
   local allKeys = GetKeysArray(addonTable.Assets.BarBackgrounds)
   table.sort(allKeys)
   for _, key in ipairs(allKeys) do
@@ -44,6 +48,10 @@ local function GetLabelsValuesBorders()
   local assets = LSM:List("ninesliceborder")
 
   local height = textureHeight
+
+  -- First entry: opt in to whatever the global Bar Appearance tab specifies.
+  table.insert(labels, LIGHTBLUE_FONT_COLOR:WrapTextInColorCode(addonTable.Locales.USE_GLOBAL_DEFAULT))
+  table.insert(values, addonTable.Core.GLOBAL_BORDER_TEXTURE_SENTINEL)
 
   local allKeys = GetKeysArray(addonTable.Assets.BarBordersSliced)
   table.sort(allKeys)

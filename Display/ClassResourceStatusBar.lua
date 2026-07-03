@@ -65,7 +65,7 @@ function addonTable.Display.ClassResourceStatusBar.stagger:Setup(details)
   self.rawWidth, self.rawHeight, self.borderWidth, self.borderHeight, self.lowerScale = addonTable.Display.ApplyStatusBar(details, self.statusBar, self.border, self.borderMask, self.background)
 
   self.fadedStatusBar:SetScale(1/self.lowerScale * details.scale)
-  local backgroundAsset = LSM:Fetch("statusbar", details.foreground.asset, true) or LSM:Fetch("statusbar", "Cooli: Solid White")
+  local backgroundAsset = addonTable.Core.GetForegroundAsset(details)
   self.fadedStatusBar:SetStatusBarTexture(backgroundAsset)
   self.fadedStatusBar:GetStatusBarTexture():RemoveMaskTexture(self.borderMask)
   self.fadedStatusBar:GetStatusBarTexture():AddMaskTexture(self.borderMask)
